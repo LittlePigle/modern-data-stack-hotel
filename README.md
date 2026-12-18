@@ -106,6 +106,7 @@ Metabase: http://localhost:3000 (підключення до БД: host `dwh_pos
 | Артефакт | Файл |
 |---|---|
 | Граф DAG (усі таски SUCCESS) | `images/lab3_airflow_graph.png` |
+| BI: дашборд «Hotel DWH — Analytics» (обидві картки) | `images/lab4_metabase_dashboard.png` |
 | BI: динаміка бронювань (Line) | `images/lab4_metabase_dynamics.png` |
 | BI: топ-5 гостей за бронюваннями (Bar, Join) | `images/lab4_metabase_top5.png` |
 | Data Lineage (sources → staging → marts) | `images/lab4_dbt_lineage.png` |
