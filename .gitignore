@@ -1,0 +1,32 @@
+# Python
+venv/
+venv-airflow/
+venv-py39/
+venv-airflow-py39/
+env/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Data
+data_lake/
+*.parquet
+
+# dbt
+hotel_dbt/target/
+hotel_dbt/dbt_packages/
+hotel_dbt/logs/
+hotel_dbt/.user.yml
+hotel_dbt/profiles.yml
+
+# Airflow
+airflow/airflow.cfg
+airflow/airflow.db
+airflow/logs/
+airflow/webserver_config.py
+airflow/simple_auth_manager_passwords.json.generated
+
+# Secrets
+.env
+airflow/airflow-webserver.*
+airflow/*.pid

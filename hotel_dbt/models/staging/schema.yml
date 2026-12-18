@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_guests
+    description: "Очищений вимір гостей: дедуплікація через row_number(), обробка NULL email."
+    columns:
+      - name: guest_id
+        description: "Унікальний ідентифікатор гостя"
+        tests:
+          - unique
+          - not_null
+      - name: email
+        description: "Email гостя; для відсутніх значень підставлено unknown@example.com"
+        tests:
+          - not_null
+
+  - name: stg_rooms
+    description: "Очищений номерний фонд: ціни від'ємні та нульові замінено на 0."
+    columns:
+      - name: room_id
+        description: "Унікальний ідентифікатор номера"
+        tests:
+          - unique
+          - not_null
+      - name: base_price
+        description: "Базова ціна за ніч, UAH"
+        tests:
+          - not_null
+      - name: hotel_id
+        description: "FK на вимір готелів"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_hotels')
+              field: hotel_id
+
+  - name: stg_reservations
+    description: "Очищений факт бронювань."
+    columns:
+      - name: reservation_id
+        description: "Унікальний ідентифікатор бронювання"
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_hotels
+    description: "Очищений вимір готелів мережі."
+    columns:
+      - name: hotel_id
+        tests:
+          - unique
+          - not_null

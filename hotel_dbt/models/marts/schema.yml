@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: fct_reservations
+    description: "Таблиця фактів, що містить історію всіх бронювань номерів з прив'язкою до гостей, номерів та готелів."
+    columns:
+      - name: reservation_id
+        description: "Унікальний ідентифікатор бронювання"
+        tests:
+          - unique
+          - not_null
+      - name: nights
+        description: "Кількість ночей проживання"
+        tests:
+          - not_null
+      - name: total_amount
+        description: "Сума бронювання, UAH (nights * rate_per_night)"
+        tests:
+          - not_null
+
+  - name: fct_room_services
+    description: "Таблиця фактів замовлень послуг у номер: сніданки, SPA, трансфери тощо."
+    columns:
+      - name: order_id
+        description: "Унікальний ідентифікатор замовлення послуги"
+        tests:
+          - unique
+          - not_null
+      - name: revenue
+        description: "Виручка за замовлення, UAH (quantity * unit_price)"
+
+  - name: dim_guests
+    description: "Вимір гостей: контактні дані, країна, рівень лояльності."
+    columns:
+      - name: guest_id
+        description: "Унікальний ідентифікатор гостя"
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_rooms
+    description: "Вимір номерного фонду з типом номера, місткістю та ціною."
+    columns:
+      - name: room_id
+        description: "Унікальний ідентифікатор номера"
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_hotels
+    description: "Вимір готелів мережі: місто, категорія, кількість номерів."
+    columns:
+      - name: hotel_id
+        description: "Унікальний ідентифікатор готелю"
+        tests:
+          - unique
+          - not_null

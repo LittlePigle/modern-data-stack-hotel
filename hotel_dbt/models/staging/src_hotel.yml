@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: raw_hotel
+    description: "Сирий (Raw) шар DWH — дані з ЛР №1, завантажені as is, без очищення."
+    schema: raw
+    tables:
+      - name: hotels
+        description: "Готелі мережі (вимір)."
+      - name: rooms
+        description: "Номерний фонд (вимір). Містить навмисно зіпсовані ціни (<= 0)."
+      - name: guests
+        description: "Гості (вимір). Містить NULL email та 5% дублікатів guest_id."
+      - name: reservations
+        description: "Бронювання номерів (факт)."
+      - name: room_services_ordered
+        description: "Замовлення послуг у номер: сніданки, SPA, трансфери (факт)."
