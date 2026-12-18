@@ -103,13 +103,21 @@ Metabase: http://localhost:3000 (підключення до БД: host `dwh_pos
 
 ## Результати
 
-| Артефакт | Файл |
+**ЛР №3 — граф DAG, усі таски SUCCESS:**
+
+![Airflow DAG graph](images/lab3_airflow_graph.png)
+
+**ЛР №4 — дашборд `Hotel DWH — Analytics`:**
+
+![Metabase dashboard](images/lab4_metabase_dashboard.png)
+
+| Динаміка бронювань (Line) | Топ-5 гостей (Bar, Join) |
 |---|---|
-| Граф DAG (усі таски SUCCESS) | `images/lab3_airflow_graph.png` |
-| BI: дашборд «Hotel DWH — Analytics» (обидві картки) | `images/lab4_metabase_dashboard.png` |
-| BI: динаміка бронювань (Line) | `images/lab4_metabase_dynamics.png` |
-| BI: топ-5 гостей за бронюваннями (Bar, Join) | `images/lab4_metabase_top5.png` |
-| Data Lineage (sources → staging → marts) | `images/lab4_dbt_lineage.png` |
+| ![Динаміка бронювань](images/lab4_metabase_dynamics.png) | ![Топ-5 гостей](images/lab4_metabase_top5.png) |
+
+**ЛР №4 — Data Lineage (raw_hotel → stg_* → fct_*):**
+
+![dbt lineage](images/lab4_dbt_lineage.png)
 
 Метрики проєкту: 5 таблиць у raw (12 588 рядків) → 10 моделей dbt → 24 тести PASS →
 3 таски DAG SUCCESS → 2 BI-питання в Metabase.
